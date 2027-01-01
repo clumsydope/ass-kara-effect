@@ -389,7 +389,7 @@ export function PreviewStage({
       {/* Canvas Area (crisp 2px ink border frame, centered aspect ratio, never scrollable) */}
       <div
         ref={matRef}
-        className="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden border-2 border-[#141413] bg-black"
+        className="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden border-2 border-[#141413] bauhaus-mat"
         onDragOver={(e) => {
           e.preventDefault();
           setIsDragOver(true);
@@ -400,7 +400,7 @@ export function PreviewStage({
         <div
           ref={stageRef}
           style={{ width: `${fittedW}px`, height: `${fittedH}px` }}
-          className={`relative flex-none bg-black overflow-hidden ${
+          className={`relative flex-none bg-black overflow-hidden shadow-[0_0_0_2px_#141413] ${
             isDragOver
               ? 'ring-4 ring-inset ring-[#1D4ED8]'
               : dragPosMode

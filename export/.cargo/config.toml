@@ -1,0 +1,14 @@
+[build]
+# Default target for Windows desktop builds
+target = "x86_64-pc-windows-msvc"
+
+[target.x86_64-pc-windows-msvc]
+# Embed the CRT statically only if you want zero VC++ redistributable dependencies;
+# leave commented when dynamically linking system libraries (libass / ffmpeg / mpv).
+# rustflags = ["-C", "target-feature=+crt-static"]
+
+# Use LLD if installed via LLVM for faster GPUI link times:
+# linker = "lld-link.exe"
+
+[env]
+KOMA_ASSETS_DIR = { value = "assets/kara_effector", relative = true }

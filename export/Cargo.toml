@@ -1,0 +1,67 @@
+[package]
+name = "koma-ass-studio"
+version = "0.1.0"
+edition = "2021"
+authors = ["Koma ASS Studio"]
+description = "Native Windows desktop port of Koma ASS Studio built with Rust and GPUI."
+license = "MIT"
+build = "build.rs"
+
+[[bin]]
+name = "koma-ass-studio"
+path = "src/main.rs"
+
+[dependencies]
+# Core GPUI desktop framework (Zed Industries).
+# Pin to a specific git rev or crates.io version that matches your local toolchain.
+gpui = { git = "https://github.com/zed-industries/zed", package = "gpui" }
+
+# Serialization & project persistence
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Errors, IDs & logging
+anyhow = "1.0"
+uuid = { version = "1.11", features = ["v4"] }
+
+# Native Windows file open/save dialogs
+rfd = "0.15"
+
+# Optional native audio decoding for waveform extraction
+symphonia = { version = "0.5", features = ["mp3", "wav", "flac", "ogg", "aac"], optional = true }
+
+# Optional Lua 5.4 runtime for KE4 / Kara Effector macros
+mlua = { version = "0.10", features = ["lua54", "vendored"], optional = true }
+
+# Optional native audio playback backend
+# cpal = { version = "0.15", optional = true }
+
+[features]
+default = []
+audio-decode = ["dep:symphonia"]
+lua-macros = ["dep:mlua"]
+# Full desktop bundle toggle once native media deps are installed locally:
+# full = ["audio-decode", "lua-macros"]
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[profile.dev]
+# Keep debug builds snappy while ensuring GPUI frame pacing stays usable
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[package.metadata.winres]
+FileDescription = "Koma ASS Studio — Karaoke Subtitle & FX Workstation"
+ProductName = "Koma ASS Studio"
+OriginalFilename = "koma-ass-studio.exe"
+InternalName = "koma-ass-studio"
+LegalCopyright = "Koma ASS Studio"

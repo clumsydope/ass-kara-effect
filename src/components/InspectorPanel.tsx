@@ -4,15 +4,14 @@ import {
   Copy,
   Download,
   Palette,
-  Plus,
   RefreshCw,
+  SlidersHorizontal,
   Sparkles,
   Trash2,
   Type,
   Upload,
 } from 'lucide-react';
 import {
-  Alignment,
   ASSProject,
   ASSStyle,
   ColorPalette,
@@ -24,10 +23,12 @@ import {
   ParticleTrigger,
 } from '../types/ass';
 import { BUILTIN_FONTS } from '../data/presets';
+import { getPlainTextFromLine } from '../lib/ass';
 import { hexToRgba } from '../lib/color';
 import { StoredFontRecord } from '../lib/storage';
-import { ColorRow, SectionHeading, SliderRow } from './StyleControls';
-import { LuaMacroPanel } from './LuaMacroPanel';
+import { SectionHeading, SliderRow } from './StyleControls';
+import { LoadedLibraryPreset, LuaMacroPanel } from './LuaMacroPanel';
+import { StyleEditorModal } from './StyleEditorModal';
 
 interface InspectorPanelProps {
   activeTab: InspectorTab;
@@ -59,20 +60,19 @@ interface InspectorPanelProps {
   onExportAss: () => void;
   onTapTimeSyllable: (lineId: string, sylIndex: number, tapTimeSec: number) => void;
   macroEventsCount: number;
+  loadedLibraryPreset?: LoadedLibraryPreset | null;
   onMacroEventsChange: (events: DialogueLine[]) => void;
   onNotify: (msg: string) => void;
 }
 
 const TABS: Array<{ id: InspectorTab; label: string }> = [
-  { id: 'style', label: 'Style' },
+  { id: 'assets', label: 'Fonts & Colors' },
   { id: 'karaoke', label: 'Karaoke' },
   { id: 'particles', label: 'Particles' },
   { id: 'lua', label: 'Lua / KE4' },
-  { id: 'assets', label: 'Fonts & Colors' },
   { id: 'source', label: 'ASS' },
+  { id: 'css', label: 'CSS' },
 ];
-
-const ALIGNMENT_GRID: Alignment[] = [7, 8, 9, 4, 5, 6, 1, 2, 3];
 
 const SHAPE_OPTIONS: Array<{ id: ParticleShape; label: string; viewBox: string; svg: string }> = [
   { id: 'spark', label: 'Spark', viewBox: '-22 -22 44 44', svg: 'M0,-20 C1.5,-5.5 5.5,-1.5 20,0 C5.5,1.5 1.5,5.5 0,20 C-1.5,5.5 -5.5,1.5 -20,0 C-5.5,-1.5 -1.5,-5.5 0,-20Z' },
@@ -113,17 +113,17 @@ export function InspectorPanel({
   onExportAss,
   onTapTimeSyllable,
   macroEventsCount,
+  loadedLibraryPreset,
   onMacroEventsChange,
   onNotify,
 }: InspectorPanelProps) {
   const fontInputRef = useRef<HTMLInputElement | null>(null);
   const [newPaletteName, setNewPaletteName] = useState('');
-  const [newStyleName, setNewStyleName] = useState('');
-  const [showNewStyle, setShowNewStyle] = useState(false);
+  const [showStyleModal, setShowStyleModal] = useState(false);
   const [rawDraft, setRawDraft] = useState(compiledAss);
   const [rawDirty, setRawDirty] = useState(false);
-  const [copiedCss, setCopiedCss] = useState(false);
   const [copiedAss, setCopiedAss] = useState(false);
+  const [copiedCss, setCopiedCss] = useState(false);
   const [splitInput, setSplitInput] = useState('');
   const [tapIndex, setTapIndex] = useState<number>(0);
 
@@ -140,13 +140,20 @@ export function InspectorPanel({
     }
   }, [selectedLine?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const previewSampleText = useMemo(() => {
+    const plain = selectedLine ? getPlainTextFromLine(selectedLine).trim() : '';
+    return plain || 'Karaoke Style Aa';
+  }, [selectedLine]);
+
   const cssEquivalent = useMemo(() => {
-    const stroke = activeStyle.borderStyle === 1 && activeStyle.outline > 0
-      ? `${activeStyle.outline.toFixed(1)}px ${hexToRgba(activeStyle.outlineColor, activeStyle.outlineAlpha)}`
-      : '0px transparent';
-    const shadow = activeStyle.borderStyle === 1 && activeStyle.shadow > 0
-      ? `${activeStyle.shadow.toFixed(1)}px ${activeStyle.shadow.toFixed(1)}px ${(activeStyle.blur * 2).toFixed(1)}px ${hexToRgba(activeStyle.backColor, activeStyle.backAlpha)}`
-      : 'none';
+    const stroke =
+      activeStyle.borderStyle === 1 && activeStyle.outline > 0
+        ? `${activeStyle.outline.toFixed(1)}px ${hexToRgba(activeStyle.outlineColor, activeStyle.outlineAlpha)}`
+        : '0px transparent';
+    const shadow =
+      activeStyle.borderStyle === 1 && activeStyle.shadow > 0
+        ? `${activeStyle.shadow.toFixed(1)}px ${activeStyle.shadow.toFixed(1)}px ${(activeStyle.blur * 2).toFixed(1)}px ${hexToRgba(activeStyle.backColor, activeStyle.backAlpha)}`
+        : 'none';
     const transforms: string[] = [];
     if (activeStyle.scaleX !== 100 || activeStyle.scaleY !== 100) {
       transforms.push(`scale(${(activeStyle.scaleX / 100).toFixed(2)}, ${(activeStyle.scaleY / 100).toFixed(2)})`);
@@ -175,17 +182,18 @@ export function InspectorPanel({
     return Array.from(set);
   }, [customFonts, activeStyle.fontName]);
 
-  const handleCopy = async (text: string, type: 'css' | 'ass') => {
+  const handleCopy = async (text: string, type: 'ass' | 'css' = 'ass') => {
     try {
       await navigator.clipboard.writeText(text);
       if (type === 'css') {
         setCopiedCss(true);
         window.setTimeout(() => setCopiedCss(false), 1500);
+        onNotify('Copied CSS properties');
       } else {
         setCopiedAss(true);
         window.setTimeout(() => setCopiedAss(false), 1500);
+        onNotify('Copied ASS script');
       }
-      onNotify(type === 'css' ? 'Copied CSS properties' : 'Copied ASS script');
     } catch {
       onNotify('Clipboard unavailable in this frame');
     }
@@ -216,315 +224,7 @@ export function InspectorPanel({
 
       {/* Tab Content */}
       <div className="flex-1 min-h-0 overflow-y-auto studio-scroll px-4 py-3 select-text bg-white">
-        {/* STYLE TAB */}
-        {activeTab === 'style' && (
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2 pb-3 border-b-2 border-[#141413]/15">
-              <select
-                aria-label="Active ASS style"
-                value={activeStyle.name}
-                onChange={(e) => onSelectStyle(e.target.value)}
-                className="flex-1 bg-[#F4F1EA] border-2 border-[#141413] px-2.5 py-1.5 text-xs font-semibold text-[#141413]"
-              >
-                {project.styles.map((s) => (
-                  <option key={s.name} value={s.name}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                onClick={() => setShowNewStyle((v) => !v)}
-                className="p-1.5 bg-[#EAE5DA] hover:bg-[#EAB308] border-2 border-[#141413] text-[#141413] cursor-pointer"
-                title="Create new style"
-              >
-                <Plus className="w-3.5 h-3.5" />
-              </button>
-            </div>
 
-            {showNewStyle && (
-              <form
-                className="flex items-center gap-2 py-2.5 border-b border-[#141413]/20"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (newStyleName.trim()) {
-                    onCreateStyle(newStyleName.trim());
-                    setNewStyleName('');
-                    setShowNewStyle(false);
-                  }
-                }}
-              >
-                <input
-                  type="text"
-                  placeholder="New style name"
-                  value={newStyleName}
-                  onChange={(e) => setNewStyleName(e.target.value)}
-                  className="flex-1 bg-white border-2 border-[#141413] px-2 py-1 text-xs text-[#141413]"
-                />
-                <button
-                  type="submit"
-                  className="px-2.5 py-1 bg-[#1D4ED8] text-white border-2 border-[#141413] font-bold text-xs cursor-pointer"
-                >
-                  Add
-                </button>
-              </form>
-            )}
-
-            <SectionHeading title="Typography" />
-            <div className="flex flex-col gap-3 pb-3 border-b-2 border-[#141413]/15">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-[#52504A]">Font Family</label>
-                <select
-                  value={activeStyle.fontName}
-                  onChange={(e) => onUpdateStyle({ fontName: e.target.value })}
-                  className="bg-[#F4F1EA] border-2 border-[#141413] px-2.5 py-1.5 text-xs font-medium text-[#141413]"
-                >
-                  {customFonts.length > 0 && (
-                    <optgroup label="Uploaded Fonts">
-                      {customFonts.map((f) => (
-                        <option key={f.id} value={f.familyName}>
-                          {f.familyName}
-                        </option>
-                      ))}
-                    </optgroup>
-                  )}
-                  <optgroup label="Built-in & System">
-                    {allFontFamilies
-                      .filter((name) => !customFonts.some((f) => f.familyName === name))
-                      .map((name) => (
-                        <option key={name} value={name}>
-                          {name}
-                        </option>
-                      ))}
-                  </optgroup>
-                </select>
-              </div>
-
-              <SliderRow
-                label="Font Size"
-                value={activeStyle.fontSize}
-                min={18}
-                max={160}
-                unit="px"
-                onChange={(v) => onUpdateStyle({ fontSize: v })}
-              />
-
-              <SliderRow
-                label="Letter Spacing"
-                value={activeStyle.spacing}
-                min={-4}
-                max={24}
-                step={0.5}
-                unit="px"
-                onChange={(v) => onUpdateStyle({ spacing: v })}
-              />
-
-              <div className="grid grid-cols-4 border-2 border-[#141413] bg-[#F4F1EA] divide-x-2 divide-[#141413]">
-                {[
-                  { key: 'bold', label: 'B', cls: 'font-bold', active: activeStyle.bold },
-                  { key: 'italic', label: 'I', cls: 'italic', active: activeStyle.italic },
-                  { key: 'underline', label: 'U', cls: 'underline', active: activeStyle.underline },
-                  { key: 'strikeOut', label: 'S', cls: 'line-through', active: activeStyle.strikeOut },
-                ].map((btn) => (
-                  <button
-                    key={btn.key}
-                    type="button"
-                    onClick={() =>
-                      onUpdateStyle({ [btn.key]: !btn.active } as Partial<ASSStyle>)
-                    }
-                    className={`py-1.5 text-xs transition-colors cursor-pointer ${btn.cls} ${
-                      btn.active
-                        ? 'bg-[#EAB308] text-[#141413]'
-                        : 'text-[#52504A] hover:bg-[#EAE5DA] hover:text-[#141413]'
-                    }`}
-                  >
-                    {btn.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <SectionHeading title="Colors & Opacity" />
-            <div className="pb-2 border-b-2 border-[#141413]/15">
-              <ColorRow
-                label="Primary Fill (Sung)"
-                hex={activeStyle.primaryColor}
-                alpha={activeStyle.primaryAlpha}
-                onChange={(hex, alpha) => onUpdateStyle({ primaryColor: hex, primaryAlpha: alpha })}
-              />
-              <ColorRow
-                label="Secondary Fill (Unsung)"
-                hex={activeStyle.secondaryColor}
-                alpha={activeStyle.secondaryAlpha}
-                onChange={(hex, alpha) => onUpdateStyle({ secondaryColor: hex, secondaryAlpha: alpha })}
-              />
-              <ColorRow
-                label="Outline / Stroke"
-                hex={activeStyle.outlineColor}
-                alpha={activeStyle.outlineAlpha}
-                onChange={(hex, alpha) => onUpdateStyle({ outlineColor: hex, outlineAlpha: alpha })}
-              />
-              <ColorRow
-                label="Shadow / Box Back"
-                hex={activeStyle.backColor}
-                alpha={activeStyle.backAlpha}
-                onChange={(hex, alpha) => onUpdateStyle({ backColor: hex, backAlpha: alpha })}
-              />
-            </div>
-
-            <SectionHeading title="Stroke, Shadow & Filter" />
-            <div className="flex flex-col gap-3 pb-3 border-b-2 border-[#141413]/15">
-              <div className="grid grid-cols-2 border-2 border-[#141413] bg-[#F4F1EA] divide-x-2 divide-[#141413]">
-                <button
-                  type="button"
-                  onClick={() => onUpdateStyle({ borderStyle: 1 })}
-                  className={`py-1.5 text-xs font-bold cursor-pointer ${
-                    activeStyle.borderStyle === 1
-                      ? 'bg-[#1D4ED8] text-white'
-                      : 'text-[#141413] hover:bg-[#EAE5DA]'
-                  }`}
-                >
-                  Outline
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onUpdateStyle({ borderStyle: 3 })}
-                  className={`py-1.5 text-xs font-bold cursor-pointer ${
-                    activeStyle.borderStyle === 3
-                      ? 'bg-[#1D4ED8] text-white'
-                      : 'text-[#141413] hover:bg-[#EAE5DA]'
-                  }`}
-                >
-                  Opaque Box
-                </button>
-              </div>
-              <SliderRow
-                label={activeStyle.borderStyle === 3 ? 'Box Padding' : 'Outline Width'}
-                value={activeStyle.outline}
-                min={0}
-                max={20}
-                step={0.5}
-                unit="px"
-                onChange={(v) => onUpdateStyle({ outline: v })}
-              />
-              <SliderRow
-                label="Drop Shadow"
-                value={activeStyle.shadow}
-                min={0}
-                max={16}
-                step={0.5}
-                unit="px"
-                onChange={(v) => onUpdateStyle({ shadow: v })}
-              />
-              <SliderRow
-                label="Edge Blur (\blur)"
-                value={activeStyle.blur}
-                min={0}
-                max={12}
-                step={0.2}
-                unit="px"
-                onChange={(v) => onUpdateStyle({ blur: v })}
-              />
-            </div>
-
-            <SectionHeading title="Transform & Alignment" />
-            <div className="flex flex-col gap-3 pb-3 border-b-2 border-[#141413]/15">
-              <div className="flex gap-3 items-start">
-                <div className="grid grid-cols-3 shrink-0 bg-[#F4F1EA] border-2 border-[#141413]">
-                  {ALIGNMENT_GRID.map((an) => (
-                    <button
-                      key={an}
-                      type="button"
-                      onClick={() => onUpdateStyle({ alignment: an })}
-                      className={`w-7 h-7 text-[11px] font-mono tabular-nums cursor-pointer transition-colors border border-[#141413]/20 ${
-                        activeStyle.alignment === an
-                          ? 'bg-[#1D4ED8] text-white font-bold'
-                          : 'text-[#141413] hover:bg-[#EAB308]/40'
-                      }`}
-                      title={`Alignment \\an${an}`}
-                    >
-                      {an}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex-1 grid grid-cols-3 gap-1.5">
-                  {[
-                    { label: 'Margin L', key: 'marginL', val: activeStyle.marginL },
-                    { label: 'Margin R', key: 'marginR', val: activeStyle.marginR },
-                    { label: 'Margin V', key: 'marginV', val: activeStyle.marginV },
-                  ].map((m) => (
-                    <div key={m.key} className="flex flex-col gap-1">
-                      <span className="text-[10px] font-semibold text-[#52504A]">{m.label}</span>
-                      <input
-                        type="number"
-                        value={m.val}
-                        onChange={(e) =>
-                          onUpdateStyle({ [m.key]: Math.max(0, parseInt(e.target.value, 10) || 0) } as Partial<ASSStyle>)
-                        }
-                        className="no-spin bg-[#F4F1EA] border-2 border-[#141413] px-1.5 py-1 text-xs font-mono tabular-nums text-[#141413] font-medium w-full"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <SliderRow
-                  label="Scale X"
-                  value={activeStyle.scaleX}
-                  min={50}
-                  max={200}
-                  unit="%"
-                  onChange={(v) => onUpdateStyle({ scaleX: v })}
-                />
-                <SliderRow
-                  label="Scale Y"
-                  value={activeStyle.scaleY}
-                  min={50}
-                  max={200}
-                  unit="%"
-                  onChange={(v) => onUpdateStyle({ scaleY: v })}
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <SliderRow
-                  label="Rotate"
-                  value={activeStyle.angle}
-                  min={-45}
-                  max={45}
-                  unit="°"
-                  onChange={(v) => onUpdateStyle({ angle: v })}
-                />
-                <SliderRow
-                  label="Skew (\fax)"
-                  value={activeStyle.skewX}
-                  min={-30}
-                  max={30}
-                  unit="°"
-                  onChange={(v) => onUpdateStyle({ skewX: v })}
-                />
-              </div>
-            </div>
-
-            <SectionHeading
-              title="CSS Equivalent"
-              action={
-                <button
-                  type="button"
-                  onClick={() => handleCopy(cssEquivalent, 'css')}
-                  className="flex items-center gap-1 text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
-                >
-                  {copiedCss ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedCss ? 'Copied' : 'Copy'}</span>
-                </button>
-              }
-            />
-            <pre className="bg-[#F4F1EA] border-2 border-[#141413] p-2.5 text-[11px] leading-relaxed font-mono text-[#141413] overflow-x-auto select-all">
-              {cssEquivalent}
-            </pre>
-          </div>
-        )}
 
         {/* KARAOKE TAB */}
         {activeTab === 'karaoke' && (
@@ -963,6 +663,52 @@ export function InspectorPanel({
         {/* FONTS & COLOR PALETTES TAB */}
         {activeTab === 'assets' && (
           <div className="flex flex-col">
+            {/* Style Config Trigger */}
+            <div className="pb-4 border-b-2 border-[#141413]/15">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#141413]">
+                  Active Style
+                </span>
+                <span className="text-[11px] font-mono tabular-nums text-[#52504A]">
+                  {project.styles.length} total
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowStyleModal(true)}
+                className="w-full flex items-center justify-between gap-3 px-3 py-2.5 bg-[#F4F1EA] hover:bg-[#EAB308]/35 border-2 border-[#141413] transition-colors cursor-pointer text-left"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#141413] truncate">
+                    {activeStyle.name}
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <span className="text-[10px] font-mono text-[#52504A] truncate">
+                      {activeStyle.fontName} · {Math.round(activeStyle.fontSize)}px
+                    </span>
+                    <span className="flex items-center gap-0.5 shrink-0">
+                      {[
+                        activeStyle.primaryColor,
+                        activeStyle.secondaryColor,
+                        activeStyle.outlineColor,
+                        activeStyle.backColor,
+                      ].map((hex, i) => (
+                        <span
+                          key={i}
+                          className="w-2.5 h-2.5 border border-[#141413]"
+                          style={{ backgroundColor: hex }}
+                        />
+                      ))}
+                    </span>
+                  </div>
+                </div>
+                <span className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1D4ED8] text-white border-2 border-[#141413] text-[11px] font-bold">
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <span>Style</span>
+                </span>
+              </button>
+            </div>
+
             <SectionHeading
               title="Custom Fonts"
               action={
@@ -1111,6 +857,7 @@ export function InspectorPanel({
             project={project}
             selectedLine={selectedLine}
             macroEventsCount={macroEventsCount}
+            loadedLibraryPreset={loadedLibraryPreset}
             onMacroEventsChange={onMacroEventsChange}
             onNotify={onNotify}
           />
@@ -1126,7 +873,7 @@ export function InspectorPanel({
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => handleCopy(rawDraft, 'ass')}
+                  onClick={() => handleCopy(rawDraft)}
                   className="flex items-center gap-1 px-2 py-1 bg-[#EAE5DA] hover:bg-[#EAB308] border-2 border-[#141413] text-[11px] font-bold text-[#141413] cursor-pointer"
                 >
                   {copiedAss ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -1179,7 +926,42 @@ export function InspectorPanel({
             )}
           </div>
         )}
+
+        {/* CSS EQUIVALENT TAB */}
+        {activeTab === 'css' && (
+          <div className="flex flex-col">
+            <SectionHeading
+              title="CSS Equivalent"
+              action={
+                <button
+                  type="button"
+                  onClick={() => handleCopy(cssEquivalent, 'css')}
+                  className="flex items-center gap-1 px-2 py-0.5 bg-[#EAE5DA] hover:bg-[#EAB308] border border-[#141413] text-[11px] font-bold text-[#141413] cursor-pointer"
+                >
+                  {copiedCss ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedCss ? 'Copied' : 'Copy'}</span>
+                </button>
+              }
+            />
+            <pre className="bg-[#F4F1EA] border-2 border-[#141413] p-2.5 text-[11px] leading-relaxed font-mono text-[#141413] overflow-x-auto select-all studio-scroll">
+              {cssEquivalent}
+            </pre>
+          </div>
+        )}
       </div>
+
+      <StyleEditorModal
+        open={showStyleModal}
+        onClose={() => setShowStyleModal(false)}
+        styles={project.styles}
+        activeStyle={activeStyle}
+        customFonts={customFonts}
+        allFontFamilies={allFontFamilies}
+        onSelectStyle={onSelectStyle}
+        onCreateStyle={onCreateStyle}
+        onUpdateStyle={onUpdateStyle}
+        sampleText={previewSampleText}
+      />
     </aside>
   );
 }

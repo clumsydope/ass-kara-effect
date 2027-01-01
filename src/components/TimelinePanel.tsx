@@ -1,44 +1,44 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AudioLines,
+  ChevronDown,
+  ChevronUp,
   Copy,
   List,
   Magnet,
   Plus,
   Scissors,
-  Sparkles,
   Trash2,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { DialogueLine, WaveformData } from '../types/ass';
+import { ASSStyle, DialogueLine, WaveformData } from '../types/ass';
 import { formatAssTime, getPlainTextFromLine } from '../lib/ass';
 
 type BottomTab = 'audio' | 'dialogs';
 
 interface TimelinePanelProps {
   lines: DialogueLine[];
-  particleEvents: DialogueLine[];
+  styles: ASSStyle[];
   selectedLineId: string | null;
   currentTime: number;
   duration: number;
   waveform: WaveformData | null;
   waveformNote: string | null;
   snapEnabled: boolean;
-  showParticleMarkers: boolean;
   zoomPxPerSec: number;
   isPlaying: boolean;
-  onSelectLine: (id: string) => void;
+  onSelectLine: (id: string | null) => void;
   onSeek: (timeSec: number) => void;
   onAddLine: (atTimeSec?: number) => void;
   onDuplicateLine: (id: string) => void;
   onDeleteLine: (id: string) => void;
   onSplitLineAtPlayhead: () => void;
+  onUpdateLine: (id: string, patch: Partial<DialogueLine>) => void;
   onUpdateLineTiming: (id: string, start: number, end: number) => void;
   onUpdateLinePlainText: (id: string, text: string) => void;
   onResizeSyllableBoundary: (lineId: string, leftIndex: number, deltaCs: number) => void;
   onToggleSnap: () => void;
-  onToggleParticleMarkers: () => void;
   onZoomChange: (pxPerSec: number) => void;
 }
 
@@ -51,14 +51,13 @@ type DragState =
 
 export function TimelinePanel({
   lines,
-  particleEvents,
+  styles,
   selectedLineId,
   currentTime,
   duration,
   waveform,
   waveformNote,
   snapEnabled,
-  showParticleMarkers,
   zoomPxPerSec,
   isPlaying,
   onSelectLine,
@@ -67,11 +66,11 @@ export function TimelinePanel({
   onDuplicateLine,
   onDeleteLine,
   onSplitLineAtPlayhead,
+  onUpdateLine,
   onUpdateLineTiming,
   onUpdateLinePlainText,
   onResizeSyllableBoundary,
   onToggleSnap,
-  onToggleParticleMarkers,
   onZoomChange,
 }: TimelinePanelProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -82,27 +81,50 @@ export function TimelinePanel({
   const [editingLineId, setEditingLineId] = useState<string | null>(null);
 
   const safeDuration = Math.max(duration, 10);
-  const timelineWidth = Math.max(800, Math.ceil((safeDuration + 2) * zoomPxPerSec));
 
-  const selectedLine = useMemo(
-    () => lines.find((l) => l.id === selectedLineId) ?? null,
+  const selectedIndex = useMemo(
+    () => (selectedLineId ? lines.findIndex((l) => l.id === selectedLineId) : -1),
     [lines, selectedLineId]
   );
+
+  const selectedLine = selectedIndex >= 0 ? lines[selectedIndex] : null;
+  const prevLine = selectedIndex > 0 ? lines[selectedIndex - 1] : null;
+  const nextLine =
+    selectedIndex >= 0 && selectedIndex < lines.length - 1 ? lines[selectedIndex + 1] : null;
+
+  // Focus audio timeline to only previous, selected, and next line duration when a line is selected
+  const { windowStart, windowEnd, visibleLines } = useMemo(() => {
+    if (!selectedLine) {
+      return { windowStart: 0, windowEnd: safeDuration, visibleLines: lines };
+    }
+    const subset = [prevLine, selectedLine, nextLine].filter(Boolean) as DialogueLine[];
+    const minS = Math.min(...subset.map((l) => l.start));
+    const maxE = Math.max(...subset.map((l) => l.end));
+    const pad = 0.25;
+    const ws = Math.max(0, minS - pad);
+    const we = Math.min(safeDuration, Math.max(ws + 1, maxE + pad));
+    return { windowStart: ws, windowEnd: we, visibleLines: subset };
+  }, [selectedLine, prevLine, nextLine, lines, safeDuration]);
+
+  const windowDuration = Math.max(1, windowEnd - windowStart);
+  const timelineWidth = Math.max(320, Math.ceil(windowDuration * zoomPxPerSec));
+
+  const styleNames = useMemo(() => styles.map((s) => s.name), [styles]);
 
   // Subtle auto-scroll during playback
   useEffect(() => {
     if (!isPlaying) return;
     const scroller = scrollRef.current;
     if (!scroller) return;
-    const playheadX = currentTime * zoomPxPerSec;
+    const playheadX = (currentTime - windowStart) * zoomPxPerSec;
     const viewLeft = scroller.scrollLeft;
     const viewRight = viewLeft + scroller.clientWidth;
     if (playheadX > viewRight - 80 || playheadX < viewLeft) {
       scroller.scrollLeft = Math.max(0, playheadX - scroller.clientWidth * 0.25);
     }
-  }, [currentTime, isPlaying, zoomPxPerSec]);
+  }, [currentTime, isPlaying, zoomPxPerSec, windowStart]);
 
-  // Draw Bauhaus Cobalt waveform bars
+  // Draw Bauhaus Cobalt waveform bars sliced to the active timeline window
   useEffect(() => {
     const canvas = waveCanvasRef.current;
     if (!canvas) return;
@@ -124,17 +146,20 @@ export function TimelinePanel({
     if (!waveform || waveform.peaks.length === 0) return;
 
     const peaks = waveform.peaks;
-    const waveSpanPx = Math.max(1, waveform.duration * zoomPxPerSec);
+    const waveDur = Math.max(0.001, waveform.duration);
     const barStep = 3;
     ctx.fillStyle = 'rgba(29, 78, 216, 0.55)';
 
-    for (let x = 0; x < Math.min(width, waveSpanPx); x += barStep) {
-      const idx = Math.floor((x / waveSpanPx) * peaks.length);
+    for (let x = 0; x < width; x += barStep) {
+      const t = windowStart + x / zoomPxPerSec;
+      if (t > waveDur) break;
+      if (t < 0) continue;
+      const idx = Math.floor((t / waveDur) * peaks.length);
       const amp = peaks[Math.min(peaks.length - 1, Math.max(0, idx))] ?? 0;
       const barH = Math.max(2, amp * (height - 6));
       ctx.fillRect(x, midY - barH / 2, 1.8, barH);
     }
-  }, [waveform, timelineWidth, zoomPxPerSec]);
+  }, [waveform, timelineWidth, zoomPxPerSec, windowStart]);
 
   const snapTime = (t: number) => {
     const clamped = Math.max(0, Math.min(safeDuration, t));
@@ -145,7 +170,7 @@ export function TimelinePanel({
   const clientXToTime = (clientX: number) => {
     const rect = trackRef.current?.getBoundingClientRect();
     if (!rect) return 0;
-    return Math.max(0, Math.min(safeDuration, (clientX - rect.left) / zoomPxPerSec));
+    return Math.max(0, Math.min(safeDuration, windowStart + (clientX - rect.left) / zoomPxPerSec));
   };
 
   useEffect(() => {
@@ -195,13 +220,16 @@ export function TimelinePanel({
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
     };
-  }, [dragState, zoomPxPerSec, safeDuration, snapEnabled]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dragState, zoomPxPerSec, safeDuration, snapEnabled, windowStart]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const majorTickSec = zoomPxPerSec >= 180 ? 1 : zoomPxPerSec >= 85 ? 2 : 5;
+  const firstTick = Math.ceil(windowStart / majorTickSec) * majorTickSec;
   const ticks: number[] = [];
-  for (let t = 0; t <= safeDuration + 1; t += majorTickSec) {
+  for (let t = firstTick; t <= windowEnd + 0.001; t += majorTickSec) {
     ticks.push(t);
   }
+  const playheadX = (currentTime - windowStart) * zoomPxPerSec;
+  const showPlayhead = currentTime >= windowStart - 0.05 && currentTime <= windowEnd + 0.05;
 
   const selectedSyllableBlocks = useMemo(() => {
     if (!selectedLine || selectedLine.syllables.length === 0) return [];
@@ -214,19 +242,7 @@ export function TimelinePanel({
     });
   }, [selectedLine]);
 
-  const particleMarkers = useMemo(() => {
-    if (!showParticleMarkers) return [];
-    const seen = new Set<number>();
-    const out: number[] = [];
-    for (const p of particleEvents) {
-      const bucket = Math.round(p.start * 20);
-      if (!seen.has(bucket)) {
-        seen.add(bucket);
-        out.push(p.start);
-      }
-    }
-    return out;
-  }, [particleEvents, showParticleMarkers]);
+
 
   return (
     <section className="flex flex-col h-full min-h-0 bg-white select-none">
@@ -242,23 +258,9 @@ export function TimelinePanel({
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === 'audio'}
-              onClick={() => setActiveTab('audio')}
-              className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold whitespace-nowrap cursor-pointer border-r-2 border-[#141413] transition-colors ${
-                activeTab === 'audio'
-                  ? 'bg-[#1D4ED8] text-white'
-                  : 'bg-white text-[#141413] hover:bg-[#F4F1EA]'
-              }`}
-            >
-              <AudioLines className="w-3.5 h-3.5" />
-              <span>Audio &amp; Timeline</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={activeTab === 'dialogs'}
               onClick={() => setActiveTab('dialogs')}
-              className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold whitespace-nowrap cursor-pointer border-r-2 border-[#141413] transition-colors ${
                 activeTab === 'dialogs'
                   ? 'bg-[#1D4ED8] text-white'
                   : 'bg-white text-[#141413] hover:bg-[#F4F1EA]'
@@ -275,6 +277,20 @@ export function TimelinePanel({
               >
                 {lines.length}
               </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'audio'}
+              onClick={() => setActiveTab('audio')}
+              className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                activeTab === 'audio'
+                  ? 'bg-[#1D4ED8] text-white'
+                  : 'bg-white text-[#141413] hover:bg-[#F4F1EA]'
+              }`}
+            >
+              <AudioLines className="w-3.5 h-3.5" />
+              <span>Audio &amp; Timeline</span>
             </button>
           </div>
 
@@ -344,19 +360,7 @@ export function TimelinePanel({
                 <span>Snap</span>
               </button>
 
-              <button
-                type="button"
-                onClick={onToggleParticleMarkers}
-                className={`flex items-center gap-1 px-2 py-1 border-2 border-[#141413] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  showParticleMarkers
-                    ? 'bg-[#D62828] text-white'
-                    : 'bg-white text-[#52504A] hover:text-[#141413]'
-                }`}
-                title="Show particle trigger markers"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>FX</span>
-              </button>
+
 
               <div className="flex items-center gap-1 pl-1">
                 <button
@@ -392,7 +396,7 @@ export function TimelinePanel({
             </>
           ) : (
             <span className="text-[11px] font-mono tabular-nums text-[#52504A] whitespace-nowrap">
-              Double-click row text to edit
+              Click dialog text to edit
             </span>
           )}
         </div>
@@ -407,17 +411,22 @@ export function TimelinePanel({
             <div className="h-[46px] border-b border-[#141413]/25 flex items-center px-2 shrink-0">Audio</div>
             <div className="h-[42px] border-b border-[#141413]/25 flex items-center px-2 shrink-0">Cues</div>
             <div className="h-[42px] border-b border-[#141413]/25 flex items-center px-2 shrink-0">Syllables</div>
-            <div className="flex-1 min-h-[24px] flex items-center px-2">FX</div>
           </div>
 
           {/* Scrollable Multi-lane Tracks */}
           <div
             ref={scrollRef}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) onSelectLine(null);
+            }}
             className="flex-1 min-w-0 overflow-x-auto overflow-y-hidden studio-scroll bg-[#F4F1EA] relative"
           >
             <div
               ref={trackRef}
               style={{ width: `${timelineWidth}px` }}
+              onClick={(e) => {
+                if (e.target === e.currentTarget) onSelectLine(null);
+              }}
               className="relative h-full flex flex-col"
             >
               {/* Lane 1: Time Ruler */}
@@ -432,7 +441,7 @@ export function TimelinePanel({
                   <div
                     key={t}
                     className="absolute top-0 bottom-0 flex flex-col justify-between pointer-events-none"
-                    style={{ left: `${t * zoomPxPerSec}px` }}
+                    style={{ left: `${(t - windowStart) * zoomPxPerSec}px` }}
                   >
                     <span className="pl-1 pt-0.5 text-[10px] font-mono tabular-nums font-semibold text-[#141413]">
                       {formatAssTime(t).slice(2, 7)}
@@ -453,17 +462,20 @@ export function TimelinePanel({
                 <canvas ref={waveCanvasRef} className="block h-full w-full pointer-events-none" />
               </div>
 
-              {/* Lane 3: Dialogue Cue Blocks */}
+              {/* Lane 3: Dialogue Cue Blocks (prev, selected, next) */}
               <div
                 className="relative h-[42px] border-b border-[#141413]/25 shrink-0 bg-white/60"
+                onClick={(e) => {
+                  if (e.target === e.currentTarget) onSelectLine(null);
+                }}
                 onDoubleClick={(e) => {
                   if (e.target === e.currentTarget) {
                     onAddLine(snapTime(clientXToTime(e.clientX)));
                   }
                 }}
               >
-                {lines.map((line) => {
-                  const left = line.start * zoomPxPerSec;
+                {visibleLines.map((line) => {
+                  const left = (line.start - windowStart) * zoomPxPerSec;
                   const width = Math.max(18, (line.end - line.start) * zoomPxPerSec);
                   const selected = line.id === selectedLineId;
                   const plain = getPlainTextFromLine(line);
@@ -471,6 +483,7 @@ export function TimelinePanel({
                     <div
                       key={line.id}
                       style={{ left: `${left}px`, width: `${width}px` }}
+                      onClick={(e) => e.stopPropagation()}
                       onPointerDown={(e) => {
                         e.stopPropagation();
                         onSelectLine(line.id);
@@ -526,14 +539,19 @@ export function TimelinePanel({
               </div>
 
               {/* Lane 4: Karaoke Syllable Cut Handles */}
-              <div className="relative h-[42px] border-b border-[#141413]/25 bg-[#EAE5DA]/60 shrink-0">
+              <div
+                onClick={(e) => {
+                  if (e.target === e.currentTarget) onSelectLine(null);
+                }}
+                className="relative h-[42px] border-b border-[#141413]/25 bg-[#EAE5DA]/60 shrink-0"
+              >
                 {selectedSyllableBlocks.length === 0 ? (
-                  <div className="h-full flex items-center px-3 text-[11px] text-[#52504A]">
+                  <div className="h-full flex items-center px-3 text-[11px] text-[#52504A] pointer-events-none">
                     Select a cue to sculpt syllable boundaries
                   </div>
                 ) : (
                   selectedSyllableBlocks.map((syl, idx) => {
-                    const left = syl.start * zoomPxPerSec;
+                    const left = (syl.start - windowStart) * zoomPxPerSec;
                     const width = Math.max(8, (syl.end - syl.start) * zoomPxPerSec);
                     const isSung = currentTime >= syl.end;
                     const isSinging = currentTime >= syl.start && currentTime < syl.end;
@@ -541,7 +559,10 @@ export function TimelinePanel({
                       <React.Fragment key={syl.id}>
                         <div
                           style={{ left: `${left}px`, width: `${width}px` }}
-                          onClick={() => onSeek(syl.start)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSeek(syl.start);
+                          }}
                           className={`absolute top-1 bottom-1 px-1.5 flex items-center justify-between overflow-hidden border border-[#141413] cursor-pointer text-[11px] font-semibold ${
                             isSinging
                               ? 'bg-[#EAB308] text-[#141413]'
@@ -560,7 +581,8 @@ export function TimelinePanel({
                         </div>
                         {idx < selectedSyllableBlocks.length - 1 && (
                           <div
-                            style={{ left: `${syl.end * zoomPxPerSec - 4}px` }}
+                            style={{ left: `${(syl.end - windowStart) * zoomPxPerSec - 4}px` }}
+                            onClick={(e) => e.stopPropagation()}
                             onPointerDown={(e) => {
                               e.stopPropagation();
                               if (!selectedLine) return;
@@ -584,24 +606,15 @@ export function TimelinePanel({
                 )}
               </div>
 
-              {/* Lane 5: Particle Layer Event Markers */}
-              <div className="relative flex-1 min-h-[24px] bg-[#F4F1EA]">
-                {particleMarkers.map((t, i) => (
-                  <div
-                    key={`${t}_${i}`}
-                    style={{ left: `${t * zoomPxPerSec}px` }}
-                    className="absolute top-1.5 bottom-1.5 w-[3px] bg-[#D62828] pointer-events-none"
-                  />
-                ))}
-              </div>
-
               {/* Vertical Playhead Line */}
-              <div
-                style={{ transform: `translateX(${currentTime * zoomPxPerSec}px)` }}
-                className="absolute top-0 bottom-0 left-0 w-[2px] bg-[#D62828] pointer-events-none z-30"
-              >
-                <div className="absolute -top-0 -left-[5px] w-[12px] h-[9px] bg-[#D62828] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
-              </div>
+              {showPlayhead && (
+                <div
+                  style={{ transform: `translateX(${playheadX}px)` }}
+                  className="absolute top-0 bottom-0 left-0 w-[2px] bg-[#D62828] pointer-events-none z-30"
+                >
+                  <div className="absolute -top-0 -left-[5px] w-[12px] h-[9px] bg-[#D62828] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -609,18 +622,27 @@ export function TimelinePanel({
 
       {/* TAB 2: FULL-HEIGHT DIALOG LINES TABLE */}
       {activeTab === 'dialogs' && (
-        <div role="tabpanel" className="flex-1 min-h-0 overflow-auto studio-scroll bg-white select-text">
+        <div
+          role="tabpanel"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              onSelectLine(null);
+              setEditingLineId(null);
+            }
+          }}
+          className="flex-1 min-h-0 overflow-auto studio-scroll bg-white select-text"
+        >
           <table className="w-full border-collapse text-xs">
             <thead className="sticky top-0 z-10 bg-[#EAE5DA] border-b-2 border-[#141413] text-left text-[11px] font-bold text-[#141413]">
               <tr>
                 <th className="py-1.5 px-2.5 w-10 border-r border-[#141413]/20">#</th>
-                <th className="py-1.5 px-2.5 w-14 border-r border-[#141413]/20 text-right">Layer</th>
+                <th className="py-1.5 px-2 w-16 border-r border-[#141413]/20 text-center">Layer</th>
                 <th className="py-1.5 px-2.5 w-24 border-r border-[#141413]/20">Start</th>
                 <th className="py-1.5 px-2.5 w-24 border-r border-[#141413]/20">End</th>
-                <th className="py-1.5 px-2.5 w-20 border-r border-[#141413]/20 text-right">Dur</th>
-                <th className="py-1.5 px-2.5 w-28 border-r border-[#141413]/20">Style</th>
+                <th className="py-1.5 px-1.5 w-14 border-r border-[#141413]/20 text-right">Dur</th>
+                <th className="py-1.5 px-2 w-32 border-r border-[#141413]/20">Style</th>
                 <th className="py-1.5 px-2.5 w-24 border-r border-[#141413]/20">Actor</th>
-                <th className="py-1.5 px-2.5">Dialog Text (double-click to edit)</th>
+                <th className="py-1.5 px-2.5">Dialog Text (click to edit)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#141413]/20">
@@ -629,14 +651,17 @@ export function TimelinePanel({
                 const activeNow = currentTime >= line.start && currentTime <= line.end;
                 const plain = getPlainTextFromLine(line);
                 const dur = Math.max(0, line.end - line.start);
+                const styleOptions = styleNames.includes(line.style)
+                  ? styleNames
+                  : [line.style, ...styleNames];
                 return (
                   <tr
                     key={line.id}
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.stopPropagation();
                       onSelectLine(line.id);
                       onSeek(line.start);
                     }}
-                    onDoubleClick={() => setEditingLineId(line.id)}
                     className={`cursor-pointer transition-colors ${
                       selected
                         ? 'bg-[#EAB308]/30 text-[#141413]'
@@ -648,8 +673,38 @@ export function TimelinePanel({
                     <td className="py-1.5 px-2.5 font-mono tabular-nums font-semibold text-[#52504A] border-r border-[#141413]/15">
                       {idx + 1}
                     </td>
-                    <td className="py-1.5 px-2.5 font-mono tabular-nums text-right border-r border-[#141413]/15">
-                      {line.layer}
+                    <td
+                      className="py-0.5 px-1.5 border-r border-[#141413]/15"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-mono tabular-nums font-medium pl-1">
+                          {line.layer}
+                        </span>
+                        <div className="flex flex-col shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => onUpdateLine(line.id, { layer: line.layer + 1 })}
+                            className="w-4 h-3 flex items-center justify-center text-[#141413] hover:bg-[#EAB308] border border-transparent hover:border-[#141413] cursor-pointer"
+                            title="Increase layer"
+                            aria-label={`Increase layer for cue ${idx + 1}`}
+                          >
+                            <ChevronUp className="w-3 h-3" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={line.layer <= 0}
+                            onClick={() =>
+                              onUpdateLine(line.id, { layer: Math.max(0, line.layer - 1) })
+                            }
+                            className="w-4 h-3 flex items-center justify-center text-[#141413] hover:bg-[#EAB308] border border-transparent hover:border-[#141413] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                            title="Decrease layer"
+                            aria-label={`Decrease layer for cue ${idx + 1}`}
+                          >
+                            <ChevronDown className="w-3 h-3" />
+                          </button>
+                        </div>
+                      </div>
                     </td>
                     <td className="py-1.5 px-2.5 font-mono tabular-nums font-medium border-r border-[#141413]/15">
                       {formatAssTime(line.start)}
@@ -657,16 +712,37 @@ export function TimelinePanel({
                     <td className="py-1.5 px-2.5 font-mono tabular-nums font-medium border-r border-[#141413]/15">
                       {formatAssTime(line.end)}
                     </td>
-                    <td className="py-1.5 px-2.5 font-mono tabular-nums text-right text-[#52504A] border-r border-[#141413]/15">
+                    <td className="py-1.5 px-1.5 font-mono tabular-nums text-right text-[#52504A] border-r border-[#141413]/15 whitespace-nowrap">
                       {dur.toFixed(2)}s
                     </td>
-                    <td className="py-1.5 px-2.5 truncate max-w-[112px] font-medium border-r border-[#141413]/15">
-                      {line.style}
+                    <td
+                      className="py-1 px-1.5 border-r border-[#141413]/15"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <select
+                        value={line.style}
+                        onChange={(e) => onUpdateLine(line.id, { style: e.target.value })}
+                        aria-label={`Style for cue ${idx + 1}`}
+                        className="w-full bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-[#141413] focus:border-[#1D4ED8] px-1 py-0.5 text-xs font-medium text-[#141413] outline-none cursor-pointer"
+                      >
+                        {styleOptions.map((name) => (
+                          <option key={name} value={name}>
+                            {name}
+                          </option>
+                        ))}
+                      </select>
                     </td>
                     <td className="py-1.5 px-2.5 truncate max-w-[96px] text-[#52504A] border-r border-[#141413]/15">
                       {line.actor || '—'}
                     </td>
-                    <td className="py-1.5 px-2.5">
+                    <td
+                      className="py-1.5 px-2.5 cursor-text"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectLine(line.id);
+                        setEditingLineId(line.id);
+                      }}
+                    >
                       {editingLineId === line.id ? (
                         <input
                           autoFocus
@@ -689,7 +765,9 @@ export function TimelinePanel({
                           className="w-full bg-white border-2 border-[#1D4ED8] px-1.5 py-0.5 text-xs text-[#141413] outline-none"
                         />
                       ) : (
-                        <span className={selected ? 'font-bold' : 'font-medium'}>{plain}</span>
+                        <span className={`block w-full ${selected ? 'font-bold' : 'font-medium'}`}>
+                          {plain}
+                        </span>
                       )}
                     </td>
                   </tr>

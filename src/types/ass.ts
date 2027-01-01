@@ -13,7 +13,7 @@ export type ParticleShape =
 
 export type ParticleTrigger = 'syllable' | 'sweep' | 'line';
 
-export type InspectorTab = 'style' | 'karaoke' | 'particles' | 'lua' | 'assets' | 'source';
+export type InspectorTab = 'karaoke' | 'particles' | 'lua' | 'assets' | 'source' | 'css';
 
 export type RendererEngine = 'initializing' | 'jassub' | 'canvas';
 

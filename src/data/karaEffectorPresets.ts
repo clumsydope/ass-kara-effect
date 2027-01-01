@@ -145,31 +145,3 @@ end
 `,
   },
 ];
-
-export interface Ke4ApiEntry {
-  category: string;
-  sig: string;
-  snippet: string;
-  desc: string;
-}
-
-export const KE4_API_DOCS: Ke4ApiEntry[] = [
-  { category: 'time', sig: 'ke4.time.lo(i, max, delay)', snippet: 'ke4.time.lo(i, total, 50)', desc: 'Linear ramp delay out across syllables.' },
-  { category: 'time', sig: 'ke4.time.li(i, max, delay)', snippet: 'ke4.time.li(i, total, 50)', desc: 'Linear ramp delay in across syllables.' },
-  { category: 'time', sig: 'ke4.time.loop(j, maxj, delay, mode)', snippet: 'ke4.time.loop(j, maxj, 40, 1)', desc: 'Staggered loop timing offset.' },
-  { category: 'math', sig: 'ke4.math.polar(angle, radius, axis)', snippet: 'ke4.math.polar(45, 60, "x")', desc: 'Polar offset x/y from angle in degrees.' },
-  { category: 'math', sig: 'R(min, max)', snippet: 'R(10, 60)', desc: 'Random integer in [min, max].' },
-  { category: 'math', sig: 'Rs(val)', snippet: 'Rs(80)', desc: 'Random sign: +val or -val.' },
-  { category: 'math', sig: 'ke4.math.clamp(v, lo, hi)', snippet: 'ke4.math.clamp(v, 0, 255)', desc: 'Clamp numeric value.' },
-  { category: 'color', sig: 'interpolate_color(t, c1, c2)', snippet: 'interpolate_color(0.5, "&H03BCEB&", "&H0432F5&")', desc: 'Blend two ASS hex colors.' },
-  { category: 'color', sig: 'ass_color(r, g, b)', snippet: 'ass_color(234, 179, 8)', desc: 'Convert RGB 0–255 to &HBBGGRR&.' },
-  { category: 'color', sig: 'ass_alpha(a)', snippet: 'ass_alpha(128)', desc: 'Convert alpha 0–255 to &HAA&.' },
-  { category: 'color', sig: 'aegisub.util.HSV_to_RGB(h, s, v)', snippet: 'aegisub.util.HSV_to_RGB(180, 0.8, 1)', desc: 'Convert HSV to RGB.' },
-  { category: 'tag', sig: 'ke4.tag.oscill(dur, step, t1, t2)', snippet: 'ke4.tag.oscill(1000, 250, "\\\\fr1", "\\\\fr-1")', desc: 'Generate alternating \\t() tag chain.' },
-  { category: 'tag', sig: 'ke4.tag.glitter(t1, t2, step)', snippet: 'ke4.tag.glitter(0, 1000, 180)', desc: 'Flicker alpha/scale glitter tags.' },
-  { category: 'shape', sig: 'ke4.shape.centerpos(shape, x, y)', snippet: 'ke4.shape.centerpos("m 0 0 l 20 0 l 20 20 l 0 20", 960, 540)', desc: 'Center vector drawing at (x, y).' },
-  { category: 'shape', sig: 'ke4.shape.rotate(shape, angle)', snippet: 'ke4.shape.rotate(shape, 45)', desc: 'Rotate ASS vector path by degrees.' },
-  { category: 'shape', sig: 'Yutils.shape.move(shape, x, y)', snippet: 'Yutils.shape.move(shape, 10, -20)', desc: 'Translate Yutils vector drawing.' },
-  { category: 'shape', sig: 'Yutils.shape.flatten(shape)', snippet: 'Yutils.shape.flatten("m 0 0 b 10 0 10 10 20 10")', desc: 'Convert Bezier curves to line segments.' },
-  { category: 'templater', sig: 'retime(mode, addS, addE)', snippet: '!retime("syl", 0, 300)!', desc: 'Karaoke Templater time mode (syl/syl2end/line/pre-line).' },
-];

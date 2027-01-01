@@ -37,6 +37,14 @@ import { buildDemoWaveform, extractLocalWaveform } from './lib/waveform';
 import { MAX_CANVAS_ZOOM, MIN_CANVAS_ZOOM, PreviewStage } from './components/PreviewStage';
 import { InspectorPanel } from './components/InspectorPanel';
 import { TimelinePanel } from './components/TimelinePanel';
+import { TestLibraryMenu } from './components/TestLibraryMenu';
+import { LoadedLibraryPreset } from './components/LuaMacroPanel';
+import { detectMacroMode } from './lib/luaEngine';
+import {
+  encodeAssetUrl,
+  extractTemplateRowsFromAss,
+  TestLibraryEntry,
+} from './lib/testLibrary';
 
 const FPS = 30;
 const LAYOUT_KEY = 'koma_ass_layout_v1';
@@ -83,9 +91,11 @@ export default function App() {
   const [selectedLineId, setSelectedLineId] = useState<string | null>(
     () => (loadSavedProject() ?? createDemoProject()).lines[0]?.id ?? null
   );
-  const [activeTab, setActiveTab] = useState<InspectorTab>('style');
+  const [activeTab, setActiveTab] = useState<InspectorTab>('assets');
   const [rendererEngine, setRendererEngine] = useState<RendererEngine>('initializing');
   const [macroEvents, setMacroEvents] = useState<DialogueLine[]>([]);
+  const [loadedLibraryPreset, setLoadedLibraryPreset] = useState<LoadedLibraryPreset | null>(null);
+  const librarySeqRef = useRef(0);
 
   // Resizable 3-panel layout & canvas zoom state
   const [layout, setLayout] = useState<LayoutPrefs>(() => loadLayoutPrefs());
@@ -113,7 +123,6 @@ export default function App() {
   const [showSafeGuides, setShowSafeGuides] = useState<boolean>(false);
   const [dragPosMode, setDragPosMode] = useState<boolean>(false);
   const [snapEnabled, setSnapEnabled] = useState<boolean>(true);
-  const [showParticleMarkers, setShowParticleMarkers] = useState<boolean>(true);
   const [zoomPxPerSec, setZoomPxPerSec] = useState<number>(115);
 
   const [toast, setToast] = useState<string | null>(null);
@@ -166,6 +175,10 @@ export default function App() {
 
   const maxAllowedLeftW = Math.max(180, topRowSize.width - MIN_INSPECTOR_W - SPLITTER_SIZE);
   const maxAllowedTopH = Math.max(140, workspaceSize.height - MIN_BOTTOM_H - SPLITTER_SIZE);
+  const maxBottomH = Math.max(MIN_BOTTOM_H, Math.floor((typeof window !== 'undefined' ? window.innerHeight : 900) * 0.5));
+  const minAllowedTopH = Math.max(140, workspaceSize.height - maxBottomH - SPLITTER_SIZE);
+  const minTopRowPct = workspaceSize.height > 0 ? Math.min(82, (minAllowedTopH / workspaceSize.height) * 100) : 20;
+  const effectiveTopRowPct = Math.max(minTopRowPct, layout.topRowPct);
 
   // Maximum zoom scale that fits cleanly inside the current workspace
   const maxFitZoom = useMemo(() => {
@@ -225,7 +238,8 @@ export default function App() {
           leftPanePct: Math.round((clampedW / topRect.width) * 1000) / 10,
         }));
       } else if (resizingAxis === 'row') {
-        const minTopH = 140;
+        const capBottomH = Math.max(MIN_BOTTOM_H, Math.floor(window.innerHeight * 0.5));
+        const minTopH = Math.max(140, wsRect.height - capBottomH - SPLITTER_SIZE);
         const maxTopH = Math.max(minTopH, wsRect.height - MIN_BOTTOM_H - SPLITTER_SIZE);
         const clampedH = Math.max(minTopH, Math.min(maxTopH, e.clientY - wsRect.top));
         setLayout((prev) => ({
@@ -559,6 +573,31 @@ export default function App() {
     URL.revokeObjectURL(url);
     notify(`Exported ${safeName}.ass`);
   }, [compiledAss, project.scriptInfo.title, notify]);
+
+  const handleSelectTestLibraryEntry = useCallback(
+    async (entry: TestLibraryEntry) => {
+      try {
+        const res = await fetch(encodeAssetUrl(entry.url));
+        if (!res.ok) {
+          throw new Error(`Failed to fetch ${entry.name}.ass`);
+        }
+        const raw = await res.text();
+        const extracted = extractTemplateRowsFromAss(raw);
+        librarySeqRef.current += 1;
+        setLoadedLibraryPreset({
+          id: entry.id,
+          source: extracted,
+          mode: detectMacroMode(extracted),
+          seq: librarySeqRef.current,
+        });
+        setActiveTab('lua');
+        notify(`Loaded preset: ${entry.folder} / ${entry.name}`);
+      } catch (err) {
+        notify(err instanceof Error ? err.message : `Could not load ${entry.name}`);
+      }
+    },
+    [notify]
+  );
 
   const handleUpdateStyle = useCallback(
     (patch: Partial<ASSStyle>) => {
@@ -1033,6 +1072,10 @@ export default function App() {
           >
             <span className="material-symbols-outlined text-[18px]">upload_file</span>
           </button>
+          <TestLibraryMenu
+            activePresetId={loadedLibraryPreset?.id ?? null}
+            onSelectEntry={handleSelectTestLibraryEntry}
+          />
           <button
             type="button"
             onClick={() => setActiveTab('lua')}
@@ -1112,7 +1155,7 @@ export default function App() {
         <div
           ref={topRowRef}
           style={{
-            flexBasis: `${layout.topRowPct}%`,
+            flexBasis: `${effectiveTopRowPct}%`,
           }}
           className="flex min-h-0 shrink-0 grow-0 overflow-hidden"
         >
@@ -1222,6 +1265,7 @@ export default function App() {
               onExportAss={handleExportAss}
               onTapTimeSyllable={handleTapTimeSyllable}
               macroEventsCount={macroEvents.length}
+              loadedLibraryPreset={loadedLibraryPreset}
               onMacroEventsChange={setMacroEvents}
               onNotify={notify}
             />
@@ -1251,17 +1295,16 @@ export default function App() {
         </div>
 
         {/* PANEL 3: Bottom Resizable Panel (Switchable Audio & Timeline / Dialog Lines Tabs) */}
-        <div className="flex-1 min-h-[180px] border-2 border-[#141413] bg-white overflow-hidden">
+        <div className="flex-1 min-h-[180px] max-h-[50vh] border-2 border-[#141413] bg-white overflow-hidden">
           <TimelinePanel
             lines={project.lines}
-            particleEvents={particleEvents}
+            styles={project.styles}
             selectedLineId={selectedLineId}
             currentTime={currentTime}
             duration={effectiveDuration}
             waveform={waveform}
             waveformNote={waveformNote}
             snapEnabled={snapEnabled}
-            showParticleMarkers={showParticleMarkers}
             zoomPxPerSec={zoomPxPerSec}
             isPlaying={isPlaying}
             onSelectLine={setSelectedLineId}
@@ -1270,11 +1313,11 @@ export default function App() {
             onDuplicateLine={handleDuplicateLine}
             onDeleteLine={handleDeleteLine}
             onSplitLineAtPlayhead={handleSplitLineAtPlayhead}
+            onUpdateLine={handleUpdateLine}
             onUpdateLineTiming={handleUpdateLineTiming}
             onUpdateLinePlainText={handleUpdateLinePlainText}
             onResizeSyllableBoundary={handleResizeSyllableBoundary}
             onToggleSnap={() => setSnapEnabled((v) => !v)}
-            onToggleParticleMarkers={() => setShowParticleMarkers((v) => !v)}
             onZoomChange={setZoomPxPerSec}
           />
         </div>
