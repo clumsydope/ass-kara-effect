@@ -1,0 +1,6 @@
+{
+  "name": "Koma ASS Studio",
+  "description": "Zero-upload browser workstation for previewing, styling, and authoring .ass karaoke subtitles and vector particle effects with JASSUB (libass-wasm) and a visual timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

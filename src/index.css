@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: #f4f1ea;
+  --color-stage: #e6e1d6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eae5da;
+  --color-ink: #141413;
+  --color-ink-muted: #52504a;
+  --color-cobalt: #1d4ed8;
+  --color-cobalt-hover: #1e40af;
+  --color-bauhaus-red: #d62828;
+  --color-bauhaus-yellow: #eab308;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    background-color: #f4f1ea;
+    color: #141413;
+    font-family: var(--font-sans);
+  }
+
+  * {
+    border-color: #141413;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 1px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 20;
+    user-select: none;
+  }
+}
+
+/* Crisp Bauhaus drafting mat grid for 16:9 canvas surround */
+.bauhaus-mat {
+  background-color: #e6e1d6;
+  background-image: radial-gradient(#14141326 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Bauhaus flat studio scrollbars */
+.studio-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: #eae5da;
+  border-left: 1px solid #14141333;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #14141366;
+  border: 2px solid #eae5da;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+
+/* Bauhaus flat square range sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #14141333;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: #1d4ed8;
+  border: 2px solid #141413;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  background: #eab308;
+  transform: scale(1.1);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: #1d4ed8;
+  border: 2px solid #141413;
+}
+
+/* Remove number spinner arrows for compact studio inputs */
+input[type="number"].no-spin::-webkit-inner-spin-button,
+input[type="number"].no-spin::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"].no-spin {
+  -moz-appearance: textfield;
+}
+
+/* Light checkerboard for alpha color swatch preview */
+.alpha-checker {
+  background-image:
+    linear-gradient(45deg, #d6d1c6 25%, transparent 25%),
+    linear-gradient(-45deg, #d6d1c6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d6d1c6 75%),
+    linear-gradient(-45deg, transparent 75%, #d6d1c6 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}

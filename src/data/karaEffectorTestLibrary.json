@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "tl:ke4.ass.gradient.ass",
+    "name": "ke4.ass.gradient",
+    "folder": "General",
+    "hint": "",
+    "url": "/kara_effector/test_library/ke4.ass.gradient.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:ke4.ass.gradientline.ass",
+    "name": "ke4.ass.gradientline",
+    "folder": "General",
+    "hint": "",
+    "url": "/kara_effector/test_library/ke4.ass.gradientline.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:color library/interpolate_color.ass",
+    "name": "interpolate_color",
+    "folder": "color library",
+    "hint": "Versión mejorada de la función _G.interpolate_color que viene por default en el aegis. Ahora es posible agregar la cantidad de colores que se deseen.",
+    "url": "/kara_effector/test_library/color library/interpolate_color.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:color library/ke4.color.HSV_to_RGB.ass",
+    "name": "ke4.color.HSV_to_RGB",
+    "folder": "color library",
+    "hint": "",
+    "url": "/kara_effector/test_library/color library/ke4.color.HSV_to_RGB.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:color library/ke4.color.hsv.ass",
+    "name": "ke4.color.hsv",
+    "folder": "color library",
+    "hint": "Suma por default o multiplica (al agregar 1 como tercer parámetro) las tres características principales del color ingresado (Hue, Saturation, Value) con los tres valores de la tabla ingresada.",
+    "url": "/kara_effector/test_library/color library/ke4.color.hsv.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:color library/ke4.color.r.ass",
+    "name": "ke4.color.r",
+    "folder": "color library",
+    "hint": "Genera un color al azar de entre todos los posibles colores del espectro ASS.",
+    "url": "/kara_effector/test_library/color library/ke4.color.r.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:color library/ke4.color.rc.ass",
+    "name": "ke4.color.rc",
+    "folder": "color library",
+    "hint": "Genera un color al azar de entre el primer color ingresado y todos los demás que se agreguen a la función.",
+    "url": "/kara_effector/test_library/color library/ke4.color.rc.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:color library/ke4.color.rgb.ass",
+    "name": "ke4.color.rgb",
+    "folder": "color library",
+    "hint": "Suma por default o multiplica (al agregar 1 como tercer parámetro) los tres valores del color ingresado (Red, Green, Blue) con los tres valores de la tabla ingresada.",
+    "url": "/kara_effector/test_library/color library/ke4.color.rgb.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:color library/ke4.color.to_HSV.ass",
+    "name": "ke4.color.to_HSV",
+    "folder": "color library",
+    "hint": "Extrae en una tabla las tres características principales (Hue, Saturation, Value) en base decimal, del color ingresado,",
+    "url": "/kara_effector/test_library/color library/ke4.color.to_HSV.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:color library/ke4.color.to_RGB.ass",
+    "name": "ke4.color.to_RGB",
+    "folder": "color library",
+    "hint": "Extrae en una tabla los tres valores principales (Red, Green, Blue) en base decimal, del color ingresado,",
+    "url": "/kara_effector/test_library/color library/ke4.color.to_RGB.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.R.ass",
+    "name": "ke4.math.R",
+    "folder": "math library",
+    "hint": "Versión mejorada de la función math.random, ya no importa cuál de los dos valores es el mayor y se le añade, si se quiere, un tercer parámetro (Step) que permite que el valor random sea de tanto en tanto.",
+    "url": "/kara_effector/test_library/math library/ke4.math.R.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.Rc.ass",
+    "name": "ke4.math.Rc",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.R pero el valor generado puede ser un número racional con dos decimales (centésimas)",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rc.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rcr.ass",
+    "name": "ke4.math.Rcr",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rr pero con dos cifras decimales. (centésimas)",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rcr.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rcrs.ass",
+    "name": "ke4.math.Rcrs",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rcr pero también le añade aleatoriamente el signo al valor generado",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rcrs.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rcs.ass",
+    "name": "ke4.math.Rcs",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rc pero añade aleatoriamente el signo (positivo o negativo) al valor generado",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rcs.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rd.ass",
+    "name": "ke4.math.Rd",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.R pero el valor generado puede ser un número racional con un solo decimal (décima)",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rd.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rdr.ass",
+    "name": "ke4.math.Rdr",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rr pero con una cifra decimal. (décima)",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rdr.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rdrs.ass",
+    "name": "ke4.math.Rdrs",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rdr pero también le añade aleatoriamente el signo al valor generado",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rdrs.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rds.ass",
+    "name": "ke4.math.Rds",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rd pero añade aleatoriamente el signo (positivo o negativo) al valor generado",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rds.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Re.ass",
+    "name": "ke4.math.Re",
+    "folder": "math library",
+    "hint": "Retorna aleatoriamente un elemento de la tabla ingresada",
+    "url": "/kara_effector/test_library/math library/ke4.math.Re.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.Rm.ass",
+    "name": "ke4.math.Rm",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.R pero el valor generado puede ser un número racional con tres decimales (milésimas)",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rm.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rmr.ass",
+    "name": "ke4.math.Rmr",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rr pero con tres cifras decimales. (milésimas)",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rmr.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rmrs.ass",
+    "name": "ke4.math.Rmrs",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rmr pero también le añade aleatoriamente el signo al valor generado",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rmrs.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rms.ass",
+    "name": "ke4.math.Rms",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.Rm pero añade aleatoriamente el signo (positivo o negativo) al valor generado",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rms.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rr.ass",
+    "name": "ke4.math.Rr",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.R pero el valor generado varía proporcionalmente según el tamaño del vídeo. La Razón de proporción es 1 para vídeos de 1280 x 720p",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rr.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.Rs.ass",
+    "name": "ke4.math.Rs",
+    "folder": "math library",
+    "hint": "Similar a _G.ke4.math.R y aleatoriamente también le añade el signo (positivo o negativo) al valor random generado",
+    "url": "/kara_effector/test_library/math library/ke4.math.Rs.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.angle.ass",
+    "name": "ke4.math.angle",
+    "folder": "math library",
+    "hint": "mide el ángulo entre dos puntos o entre el origen (0, 0) y un punto",
+    "url": "/kara_effector/test_library/math library/ke4.math.angle.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.clamp.ass",
+    "name": "ke4.math.clamp",
+    "folder": "math library",
+    "hint": "Restringe el número ingresado entre dos números o entre 0 y 1 por default. ke4.math.clamp( Number, Min, Max )",
+    "url": "/kara_effector/test_library/math library/ke4.math.clamp.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.clamp2.ass",
+    "name": "ke4.math.clamp2",
+    "folder": "math library",
+    "hint": "Similar a ke4.math.clamp pero en caso de exceder alguno de los dos límites, se empieza a devolver. ke4.math.clamp2( Number, Min, Max )",
+    "url": "/kara_effector/test_library/math library/ke4.math.clamp2.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.distance.ass",
+    "name": "ke4.math.distance",
+    "folder": "math library",
+    "hint": "mide la distancia entre dos puntos o entre un punto y el origen (0, 0)",
+    "url": "/kara_effector/test_library/math library/ke4.math.distance.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.factk.ass",
+    "name": "ke4.math.factk",
+    "folder": "math library",
+    "hint": "retorna el factorial de un número natural o de cero: n!",
+    "url": "/kara_effector/test_library/math library/ke4.math.factk.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.intersect.ass",
+    "name": "ke4.math.intersect",
+    "folder": "math library",
+    "hint": "retorna las coordenadas del punto en donde se intersectan las dos rectas definidas en 4 puntos. En caso de ser dos paralelas, retorna un string: \"las rectas son paralelas\"",
+    "url": "/kara_effector/test_library/math library/ke4.math.intersect.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.length_bezier.ass",
+    "name": "ke4.math.length_bezier",
+    "folder": "math library",
+    "hint": "retorna la longitud de una curva bezier partiendo de sus puntos generadores o de un segmento de shape bezier",
+    "url": "/kara_effector/test_library/math library/ke4.math.length_bezier.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_adj.ass",
+    "name": "ke4.math.matrix_adj",
+    "folder": "math library",
+    "hint": "Halla la matriz adjunta. La matriz debe ser de tamaño 3x3",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_adj.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_cof.ass",
+    "name": "ke4.math.matrix_cof",
+    "folder": "math library",
+    "hint": "Halla la matriz de cofactores. La matriz debe ser de tamaño 3x3",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_cof.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_det.ass",
+    "name": "ke4.math.matrix_det",
+    "folder": "math library",
+    "hint": "Halla el determinate (valor escalar) de una matriz. La matriz debe ser de tamaño 3x3",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_det.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_esc.ass",
+    "name": "ke4.math.matrix_esc",
+    "folder": "math library",
+    "hint": "Multiplica a todos los valores de la matriz por un valor escalar.",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_esc.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_inv.ass",
+    "name": "ke4.math.matrix_inv",
+    "folder": "math library",
+    "hint": "Halla la matriz inversa (si la hay). La matriz debe ser de tamaño 3x3",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_inv.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_mul.ass",
+    "name": "ke4.math.matrix_mul",
+    "folder": "math library",
+    "hint": "Multiplica dos matrices.",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_mul.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_mul2.ass",
+    "name": "ke4.math.matrix_mul2",
+    "folder": "math library",
+    "hint": "Multiplica dos o más matrices. todas deben ser de tamaño 3x3",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_mul2.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_sum.ass",
+    "name": "ke4.math.matrix_sum",
+    "folder": "math library",
+    "hint": "Suma dos matrices. Deben ser del mismo tamaño.",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_sum.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.matrix_trans.ass",
+    "name": "ke4.math.matrix_trans",
+    "folder": "math library",
+    "hint": "Halla la matriz transpuesta de una matriz cuadrada.",
+    "url": "/kara_effector/test_library/math library/ke4.math.matrix_trans.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:math library/ke4.math.point.ass",
+    "name": "ke4.math.point",
+    "folder": "math library",
+    "hint": "genera puntos aleatorios con parámetros indicados: _G.ke4.math.point( n, x_range, y_range, start_x, start_y, end_x, end_y )",
+    "url": "/kara_effector/test_library/math library/ke4.math.point.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.polar.ass",
+    "name": "ke4.math.polar",
+    "folder": "math library",
+    "hint": "_G.ke4.math.polar( Angle, Radius, Coordinate ) Retorna las coordenadas del punto ubicado en el ángulo y a la distancia indicada",
+    "url": "/kara_effector/test_library/math library/ke4.math.polar.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.rotate.ass",
+    "name": "ke4.math.rotate",
+    "folder": "math library",
+    "hint": "Rota un punto en el espacio (x,y,z) respecto a cualquiera de los tres ejes en un ángulo indicado",
+    "url": "/kara_effector/test_library/math library/ke4.math.rotate.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.round.ass",
+    "name": "ke4.math.round",
+    "folder": "math library",
+    "hint": "Redondea el número ingresado a las cifras decimales indicadas o al entero más cercano",
+    "url": "/kara_effector/test_library/math library/ke4.math.round.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.to16.ass",
+    "name": "ke4.math.to16",
+    "folder": "math library",
+    "hint": "Convierte un número de base decimal (10) a base hexadecimal ( 16 )",
+    "url": "/kara_effector/test_library/math library/ke4.math.to16.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 1.ass",
+    "name": "ke4.math.i modo 1",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 1.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 10.ass",
+    "name": "ke4.math.i modo 10",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 10.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 11.ass",
+    "name": "ke4.math.i modo 11",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 11.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 12.ass",
+    "name": "ke4.math.i modo 12",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 12.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 13.ass",
+    "name": "ke4.math.i modo 13",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 13.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 14.ass",
+    "name": "ke4.math.i modo 14",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 14.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 15.ass",
+    "name": "ke4.math.i modo 15",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 15.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 16.ass",
+    "name": "ke4.math.i modo 16",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 16.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 17.ass",
+    "name": "ke4.math.i modo 17",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 17.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 18.ass",
+    "name": "ke4.math.i modo 18",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 18.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 19.ass",
+    "name": "ke4.math.i modo 19",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 19.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 2.ass",
+    "name": "ke4.math.i modo 2",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 2.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 20.ass",
+    "name": "ke4.math.i modo 20",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 20.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 21.ass",
+    "name": "ke4.math.i modo 21",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 21.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 22.ass",
+    "name": "ke4.math.i modo 22",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 22.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 23.ass",
+    "name": "ke4.math.i modo 23",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 23.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 24.ass",
+    "name": "ke4.math.i modo 24",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 24.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 25.ass",
+    "name": "ke4.math.i modo 25",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 25.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 26.ass",
+    "name": "ke4.math.i modo 26",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 26.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 27.ass",
+    "name": "ke4.math.i modo 27",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 27.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 28.ass",
+    "name": "ke4.math.i modo 28",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 28.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 29.ass",
+    "name": "ke4.math.i modo 29",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 29.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 3.ass",
+    "name": "ke4.math.i modo 3",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 3.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 30.ass",
+    "name": "ke4.math.i modo 30",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 30.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 31.ass",
+    "name": "ke4.math.i modo 31",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 31.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 32.ass",
+    "name": "ke4.math.i modo 32",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 32.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 33.ass",
+    "name": "ke4.math.i modo 33",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 33.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 34.ass",
+    "name": "ke4.math.i modo 34",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 34.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 35.ass",
+    "name": "ke4.math.i modo 35",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 35.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 36.ass",
+    "name": "ke4.math.i modo 36",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 36.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 37.ass",
+    "name": "ke4.math.i modo 37",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 37.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 4.ass",
+    "name": "ke4.math.i modo 4",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 4.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 5.ass",
+    "name": "ke4.math.i modo 5",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 5.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 6.ass",
+    "name": "ke4.math.i modo 6",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 6.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 7.ass",
+    "name": "ke4.math.i modo 7",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 7.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 8.ass",
+    "name": "ke4.math.i modo 8",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 8.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:math library/ke4.math.i modos/ke4.math.i modo 9.ass",
+    "name": "ke4.math.i modo 9",
+    "folder": "math library/ke4.math.i modos",
+    "hint": "Contiene algoritmos internos que retornan números secuenciales. Tiene 37 modos diferentes. Funciona con un contador y se recomienda que éste comience en 1.",
+    "url": "/kara_effector/test_library/math library/ke4.math.i modos/ke4.math.i modo 9.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.Ctrayectory.ass",
+    "name": "ke4.shape.Ctrayectory",
+    "folder": "shape library",
+    "hint": "Genera una shape en forma de trayectoria curva fluida de forma radial.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.Ctrayectory.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.Ltrayectory.ass",
+    "name": "ke4.shape.Ltrayectory",
+    "folder": "shape library",
+    "hint": "Genera una shape en forma de trayectoria curva fluida a lo largo de una recta.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.Ltrayectory.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.Rtrayectory.ass",
+    "name": "ke4.shape.Rtrayectory",
+    "folder": "shape library",
+    "hint": "Genera una shape en forma de trayectoria curva fluida de forma random.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.Rtrayectory.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.Strayectory.ass",
+    "name": "ke4.shape.Strayectory",
+    "folder": "shape library",
+    "hint": "Genera una shape en forma de trayectoria lineal sin excederse de un Radio.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.Strayectory.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.array (random).ass",
+    "name": "ke4.shape.array (random)",
+    "folder": "shape library",
+    "hint": "Genera una shape creada por la multiplicación de una o más shapes ingresadas o una shape random",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.array (random).ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:shape library/ke4.shape.array.ass",
+    "name": "ke4.shape.array",
+    "folder": "shape library",
+    "hint": "Genera una shape creada por la multiplicación de una o más shapes ingresadas o una shape random",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.array.ass",
+    "lineCount": 6
+  },
+  {
+    "id": "tl:shape library/ke4.shape.bord.ass",
+    "name": "ke4.shape.bord",
+    "folder": "shape library",
+    "hint": "Genera una shape en forma de \"borde\" de la shape ingresada.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.bord.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.bord_to_pixels.ass",
+    "name": "ke4.shape.bord_to_pixels",
+    "folder": "shape library",
+    "hint": "Convierte el borde de la shape ingresada en píxeles.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.bord_to_pixels.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:shape library/ke4.shape.centerpos.ass",
+    "name": "ke4.shape.centerpos",
+    "folder": "shape library",
+    "hint": "Desplaza la Shape respecto a su centro, al punto P = ( x, y )",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.centerpos.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.displace.ass",
+    "name": "ke4.shape.displace",
+    "folder": "shape library",
+    "hint": "Desplaza todos los puntos de la Shape una cantidad de píxeles indicados.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.displace.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.divide.ass",
+    "name": "ke4.shape.divide",
+    "folder": "shape library",
+    "hint": "Genera una tabla con las shapes individuales que conforman una shape",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.divide.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.do_shape.ass",
+    "name": "ke4.shape.do_shape",
+    "folder": "shape library",
+    "hint": "",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.do_shape.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.filter.ass",
+    "name": "ke4.shape.filter",
+    "folder": "shape library",
+    "hint": "Aplica un FILTRO a los valores numéricos de la shape con el fin de modificar dichos valores",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.filter.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.filter2.ass",
+    "name": "ke4.shape.filter2",
+    "folder": "shape library",
+    "hint": "Aplica un FILTRO a los valores numéricos de la shape con el fin de modificar dichos valores. Es la fusión entre _G.ke4.shape.filter y _G.ke4.shape.redraw, es decir que primero redibuja la shape en secciones rectas y post",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.filter2.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.filter3.ass",
+    "name": "ke4.shape.filter3",
+    "folder": "shape library",
+    "hint": "Es la fusión entre _G.ke4.shape.filter y _G.ke4.shape.redraw, es decir que primero redibuja la shape en secciones rectas y posteriormente le aplica todos los filtros que necesitemos.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.filter3.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.firstpos.ass",
+    "name": "ke4.shape.firstpos",
+    "folder": "shape library",
+    "hint": "Desplaza la Shape respecto a su primer punto, al punto P = ( x, y )",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.firstpos.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.height.ass",
+    "name": "ke4.shape.height",
+    "folder": "shape library",
+    "hint": "Retorna la longitud del alto de la shape",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.height.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.incenter.ass",
+    "name": "ke4.shape.incenter",
+    "folder": "shape library",
+    "hint": "Desplaza la Shape respecto a su centro, al punto P = (0, 0)",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.incenter.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.info.ass",
+    "name": "ke4.shape.info",
+    "folder": "shape library",
+    "hint": "Genera variables con la información notable de la Shape.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.info.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:shape library/ke4.shape.length.ass",
+    "name": "ke4.shape.length",
+    "folder": "shape library",
+    "hint": "Retorna el valor de la longitud del perímetro de la shape (el borde)",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.length.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi1.ass",
+    "name": "ke4.shape.multi1",
+    "folder": "shape library",
+    "hint": "Genera shapes cuadradas concéntricas.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi1.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi2.ass",
+    "name": "ke4.shape.multi2",
+    "folder": "shape library",
+    "hint": "Genera shapes diagonales dentro de un rectángulo con medidas dadas.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi2.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi3.ass",
+    "name": "ke4.shape.multi3",
+    "folder": "shape library",
+    "hint": "Si no se pone \"Shape\", retorna círculos concéntricos, o shapes concéntricas de la que se haya ingresado.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi3.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi4.ass",
+    "name": "ke4.shape.multi4",
+    "folder": "shape library",
+    "hint": "Genera un polígono regular de Loop1 lados, con un arreglo de Loop2. n es la cantidad de arreglos tomados en cuenta.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi4.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi5.ass",
+    "name": "ke4.shape.multi5",
+    "folder": "shape library",
+    "hint": "Genera un arreglo matricial rectangular de las shapes ingresadas.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi5.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi6.ass",
+    "name": "ke4.shape.multi6",
+    "folder": "shape library",
+    "hint": "Genera el perímetro de un cuadrado formado de rectángulos individuales.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi6.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi7.ass",
+    "name": "ke4.shape.multi7",
+    "folder": "shape library",
+    "hint": "Genera un círculo o el perímetro de un círculo hecho con segmentos individuales.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi7.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi8.ass",
+    "name": "ke4.shape.multi8",
+    "folder": "shape library",
+    "hint": "Genera shapes concéntricas desde una tamaño inicial hasta un tamaño final.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi8.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.multi9.ass",
+    "name": "ke4.shape.multi9",
+    "folder": "shape library",
+    "hint": "Genera una shape formada por una secuencia de shapes en una única línea de fx.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.multi9.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:shape library/ke4.shape.oblique.ass",
+    "name": "ke4.shape.oblique",
+    "folder": "shape library",
+    "hint": "Aplica un fx de \"negrita\" a la shape respecto a los ejes \"x\", \"y\" o a la recta y = x (por default)",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.oblique.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.origin.ass",
+    "name": "ke4.shape.origin",
+    "folder": "shape library",
+    "hint": "Posiciona a la Shape en su ubicación por default (cuadrante IV del AssDraw3)",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.origin.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.point.ass",
+    "name": "ke4.shape.point",
+    "folder": "shape library",
+    "hint": "Retorna una tabla con todos los puntos de la shape (segmentada en n partes) ingresada: , , ... }.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.point.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.ratio.ass",
+    "name": "ke4.shape.ratio",
+    "folder": "shape library",
+    "hint": "Modifica el tamaño de la Shape respecto a una proporción (Ratio)",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.ratio.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.redraw.ass",
+    "name": "ke4.shape.redraw",
+    "folder": "shape library",
+    "hint": "Redibuja la shape en líneas recta de \"n\" longitud",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.redraw.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.reflect.ass",
+    "name": "ke4.shape.reflect",
+    "folder": "shape library",
+    "hint": "Refleja la shape respecto a los ejes \"x\", \"y\" o a la recta y = x (por default)",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.reflect.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.reverse.ass",
+    "name": "ke4.shape.reverse",
+    "folder": "shape library",
+    "hint": "Revierte el sentido en que fue dibujada la Shape. Hace como el \"negativo\" de la shape para poderla \"restar\" de otra que haya sido dibujada en el mismo sentido.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.reverse.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.rotate.ass",
+    "name": "ke4.shape.rotate",
+    "folder": "shape library",
+    "hint": "Rota la shape respecto al origen (0,0) o al punto que le ingresemos: _G.ke4.shape.rotate( Shape, Angle, x, y )",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.rotate.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.round.ass",
+    "name": "ke4.shape.round",
+    "folder": "shape library",
+    "hint": "Redondea a las cifras decimales indicadas los valores numéricos de la shape. El valor por default de redondeo es cero, es decir que deja todos los valores enteros.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.round.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.size.ass",
+    "name": "ke4.shape.size",
+    "folder": "shape library",
+    "hint": "Modifica el tamaño de la Shape respecto a valores proporcionados",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.size.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.to_bezier.ass",
+    "name": "ke4.shape.to_bezier",
+    "folder": "shape library",
+    "hint": "Convierte las secciones \"line\" de la Shape, en \"bezier\"",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.to_bezier.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.to_pixels.ass",
+    "name": "ke4.shape.to_pixels",
+    "folder": "shape library",
+    "hint": "Convierte la shape ingresada en píxeles.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.to_pixels.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:shape library/ke4.shape.trayectory.ass",
+    "name": "ke4.shape.trayectory",
+    "folder": "shape library",
+    "hint": "Genera una shape en forma de trayectoria curva fluida.",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.trayectory.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:shape library/ke4.shape.width.ass",
+    "name": "ke4.shape.width",
+    "folder": "shape library",
+    "hint": "Retorna la longitud del ancho de la shape",
+    "url": "/kara_effector/test_library/shape library/ke4.shape.width.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:tag library/ke4.tag.clip.ass",
+    "name": "ke4.tag.clip",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.clip.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:tag library/ke4.tag.clip_shape.ass",
+    "name": "ke4.tag.clip_shape",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.clip_shape.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:tag library/ke4.tag.glitter.ass",
+    "name": "ke4.tag.glitter",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.glitter.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:tag library/ke4.tag.ipol.ass",
+    "name": "ke4.tag.ipol",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.ipol.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:tag library/ke4.tag.lmove.ass",
+    "name": "ke4.tag.lmove",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.lmove.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:tag library/ke4.tag.omove.ass",
+    "name": "ke4.tag.omove",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.omove.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:tag library/ke4.tag.only.ass",
+    "name": "ke4.tag.only",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.only.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:tag library/ke4.tag.only2.ass",
+    "name": "ke4.tag.only2",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.only2.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:tag library/ke4.tag.oscill.ass",
+    "name": "ke4.tag.oscill",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.oscill.ass",
+    "lineCount": 4
+  },
+  {
+    "id": "tl:tag library/ke4.tag.pmove.ass",
+    "name": "ke4.tag.pmove",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.pmove.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:tag library/ke4.tag.rmove.ass",
+    "name": "ke4.tag.rmove",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.rmove.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:tag library/ke4.tag.rmove2.ass",
+    "name": "ke4.tag.rmove2",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.rmove2.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:tag library/ke4.tag.rmove3.ass",
+    "name": "ke4.tag.rmove3",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.rmove3.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:tag library/ke4.tag.rmove4.ass",
+    "name": "ke4.tag.rmove4",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.rmove4.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:tag library/ke4.tag.smove.ass",
+    "name": "ke4.tag.smove",
+    "folder": "tag library",
+    "hint": "",
+    "url": "/kara_effector/test_library/tag library/ke4.tag.smove.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:text library/ke4.text.bezier (animated).ass",
+    "name": "ke4.text.bezier (animated)",
+    "folder": "text library",
+    "hint": "Hace que el texto se mueve siguiendo la trayectoria de una curva bezier",
+    "url": "/kara_effector/test_library/text library/ke4.text.bezier (animated).ass",
+    "lineCount": 4
+  },
+  {
+    "id": "tl:text library/ke4.text.bezier.ass",
+    "name": "ke4.text.bezier",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.bezier.ass",
+    "lineCount": 4
+  },
+  {
+    "id": "tl:text library/ke4.text.bord_to_pixels.ass",
+    "name": "ke4.text.bord_to_pixels",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.bord_to_pixels.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.bord_to_shape.ass",
+    "name": "ke4.text.bord_to_shape",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.bord_to_shape.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.deformed.ass",
+    "name": "ke4.text.deformed",
+    "folder": "text library",
+    "hint": "Modifica el texto con curvas n sinosoidales en los ejes \"x\" o \"y\".",
+    "url": "/kara_effector/test_library/text library/ke4.text.deformed.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.deformed2.ass",
+    "name": "ke4.text.deformed2",
+    "folder": "text library",
+    "hint": "Deforma el texto en tres modos diferentes.",
+    "url": "/kara_effector/test_library/text library/ke4.text.deformed2.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:text library/ke4.text.filter.ass",
+    "name": "ke4.text.filter",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.filter.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.gradientangle.ass",
+    "name": "ke4.text.gradientangle",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.gradientangle.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.gradienth.ass",
+    "name": "ke4.text.gradienth",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.gradienth.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.gradientv.ass",
+    "name": "ke4.text.gradientv",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.gradientv.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.inclip.ass",
+    "name": "ke4.text.inclip",
+    "folder": "text library",
+    "hint": "Retorna falso o verdadero en el caso de que los valores ingresados estén dentro del clip de la línea de texto. Retorna verdadero si están por dentro.",
+    "url": "/kara_effector/test_library/text library/ke4.text.inclip.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.inside.ass",
+    "name": "ke4.text.inside",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.inside.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.lower.ass",
+    "name": "ke4.text.lower",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.lower.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:text library/ke4.text.outclip.ass",
+    "name": "ke4.text.outclip",
+    "folder": "text library",
+    "hint": "Retorna falso o verdadero en el caso de que los valores ingresados estén dentro del clip de la línea de texto. Retorna verdadero si están por fuera.",
+    "url": "/kara_effector/test_library/text library/ke4.text.outclip.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.outside.ass",
+    "name": "ke4.text.outside",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.outside.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.rand.ass",
+    "name": "ke4.text.rand",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.rand.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.tag.ass",
+    "name": "ke4.text.tag",
+    "folder": "text library",
+    "hint": "Aplica Tags en forma secuencial a lo largo del texto ingresado",
+    "url": "/kara_effector/test_library/text library/ke4.text.tag.ass",
+    "lineCount": 2
+  },
+  {
+    "id": "tl:text library/ke4.text.to_clip.ass",
+    "name": "ke4.text.to_clip",
+    "folder": "text library",
+    "hint": "Convierte el texto en un Clip Vectorial",
+    "url": "/kara_effector/test_library/text library/ke4.text.to_clip.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:text library/ke4.text.to_kara.ass",
+    "name": "ke4.text.to_kara",
+    "folder": "text library",
+    "hint": "Hint = \"Aplica un degradado al texto seleccionado con el ángulo que se le indique\"",
+    "url": "/kara_effector/test_library/text library/ke4.text.to_kara.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:text library/ke4.text.to_pixels.ass",
+    "name": "ke4.text.to_pixels",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.to_pixels.ass",
+    "lineCount": 3
+  },
+  {
+    "id": "tl:text library/ke4.text.to_shape.ass",
+    "name": "ke4.text.to_shape",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.to_shape.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:text library/ke4.text.upper.ass",
+    "name": "ke4.text.upper",
+    "folder": "text library",
+    "hint": "",
+    "url": "/kara_effector/test_library/text library/ke4.text.upper.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:time library/ke4.time.HMS_to_ms.ass",
+    "name": "ke4.time.HMS_to_ms",
+    "folder": "time library",
+    "hint": "Convierte un tiempo de formato HMS (Horas, Minutos y Segundos) en ms (milisegundos).",
+    "url": "/kara_effector/test_library/time library/ke4.time.HMS_to_ms.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:time library/ke4.time.frame_to_HMS.ass",
+    "name": "ke4.time.frame_to_HMS",
+    "folder": "time library",
+    "hint": "Convierte la cantidad de frames seleccionados un tiempo en formato HMS (Horas, Minutos y Segundos).",
+    "url": "/kara_effector/test_library/time library/ke4.time.frame_to_HMS.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:time library/ke4.time.frame_to_ms.ass",
+    "name": "ke4.time.frame_to_ms",
+    "folder": "time library",
+    "hint": "Convierte la cantidad de frames seleccionados un tiempo en ms (milisegundos).",
+    "url": "/kara_effector/test_library/time library/ke4.time.frame_to_ms.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:time library/ke4.time.ms_to_HMS.ass",
+    "name": "ke4.time.ms_to_HMS",
+    "folder": "time library",
+    "hint": "Convierte un tiempo en ms (milisegundos) a formato HMS (Horas, Minutos y Segundos).",
+    "url": "/kara_effector/test_library/time library/ke4.time.ms_to_HMS.ass",
+    "lineCount": 1
+  },
+  {
+    "id": "tl:time library/ke4.time.time_to_frame.ass",
+    "name": "ke4.time.time_to_frame",
+    "folder": "time library",
+    "hint": "Convierte un tiempo en ms (milisegundos) o en formato HMS (Horas, Minutos y Segundos) a frames.",
+    "url": "/kara_effector/test_library/time library/ke4.time.time_to_frame.ass",
+    "lineCount": 1
+  }
+]
